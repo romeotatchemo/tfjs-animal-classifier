@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="fr">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>TensorFlow.js — Classificateur d'animaux</title>
+
+  <!-- CSS -->
+  <link rel="stylesheet" href="css/style.css" />
+
+  <!-- TensorFlow.js -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs@4.22.0/dist/tf.min.js"></script>
+  <!-- Optional: tfjs-vis if needed later -->
+  <script src="https://cdn.jsdelivr.net/npm/@tensorflow/tfjs-vis@1.5.1/dist/tfjs-vis.umd.min.js" defer></script>
+</head>
+
+<body>
+  <main class="app">
+    <header class="header">
+      <h1 class="title">Classificateur d'animaux</h1>
+      <p class="subtitle">Chat • Chien • Oiseau • Lapin • Cheval — Testez votre image dans le navigateur</p>
+    </header>
+
+    <section class="card">
+      <div id="drop-zone" class="drop-zone" tabindex="0" aria-label="Zone de dépôt d'image">
+        <input id="image-upload" class="file-input" type="file" accept="image/*" aria-label="Importer une image" />
+        <div class="drop-content">
+          <div class="icon">📤</div>
+          <div id="drop-text" class="drop-text">Glisser-déposer une image ici ou <button id="browse-btn" class="link-btn">choisir un fichier</button></div>
+          <div class="hint">Formats acceptés : JPG, PNG — Taille recommandée : ≥ 224×224</div>
+        </div>
+      </div>
+
+      <div class="preview-and-controls">
+        <figure class="preview-box" aria-hidden="false">
+          <img id="image-preview" class="preview-img" src="" alt="Prévisualisation de l'image" />
+          <figcaption id="preview-caption" class="preview-caption">Aucune image sélectionnée</figcaption>
+        </figure>
+
+        <div class="controls">
+          <button id="predict-btn" class="btn primary" disabled>Analyser l'image</button>
+          <button id="reset-btn" class="btn secondary" disabled>Réinitialiser</button>
+          <div id="model-status" class="model-status">Modèle : <span id="model-label"></span></div>
+        </div>
+      </div>
+
+      <div id="loader" class="loader hidden" aria-hidden="true">
+        <div class="spinner"></div>
+        <div id="loader-text" class="loader-text">Analyse en cours…</div>
+      </div>
+
+      <section id="result-panel" class="result-panel" aria-live="polite">
+        <h2 class="result-title">Prédictions</h2>
+        <div id="result-container" class="results">
+          <p class="muted">Aucune prédiction pour le moment.</p>
+        </div>
+      </section>
+    </section>
+
+    <footer class="footer">
+      <small>Démo — Interface améliorée pour tests et UX (drag & drop, feedback, loader)</small>
+    </footer>
+  </main>
+
+  <!-- JS -->
+  <script src="js/main.js"></script>
+</body>
+
+</html>
